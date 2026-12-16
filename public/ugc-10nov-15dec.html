@@ -232,12 +232,17 @@
     }
     h1 { font-size: 20pt !important; }
     .slide.nums {
-      height: auto !important;
+      height: 262mm !important;
       min-height: 0 !important;
-      display: block !important;
-      padding-top: 48mm !important;
+      box-sizing: border-box;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
       break-inside: avoid;
       page-break-inside: avoid;
+      overflow: hidden;
     }
     .slide.nums .stat { margin: 0 !important; width: 100%; }
     .nums .fig { font-size: 96pt; color: #e36a3a; line-height: 0.85; }
