@@ -74,9 +74,9 @@
   }
   .total span { color: var(--gold); letter-spacing: 0.12em; font-size: 12px; font-weight: 700; }
   .total b { font-size: 18px; }
-  .nums { display: flex; flex-direction: column; }
+  .nums { display: flex; flex-direction: column; min-height: 100vh; }
   .nums h1 { font-size: 48px; }
-  .nums .stat { margin-top: auto; margin-bottom: auto; padding-bottom: 8vh; }
+  .nums .stat { margin-top: auto; margin-bottom: auto; width: 100%; }
   .nums .stat-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .nums .label { font-size: 22px; font-weight: 700; color: var(--teal); }
   .nums .label small { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; color: var(--muted); }
@@ -145,6 +145,7 @@
     .shot { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
     h1 { font-size: 44px; }
     .hero { font-size: 72px; }
+    .nums { min-height: 100vh; }
   }
   @media print {
     @page {
@@ -189,10 +190,19 @@
       page-break-inside: auto;
     }
     h1 { font-size: 20pt !important; }
-    .nums .fig { font-size: 42pt; color: #e36a3a; }
-    .nums .fig small { font-size: 14pt; }
-    .nums .label { font-size: 16pt; }
-    .nums .track { height: 8pt; }
+    .slide.nums {
+      height: auto !important;
+      min-height: 0 !important;
+      display: block !important;
+      padding-top: 48mm !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .slide.nums .stat { margin: 0 !important; width: 100%; }
+    .nums .fig { font-size: 96pt; color: #e36a3a; line-height: 0.85; }
+    .nums .fig small { font-size: 22pt; }
+    .nums .label { font-size: 20pt; }
+    .nums .track { height: 10mm; margin-top: 8mm; }
     h1, h2, .kicker, .intro, .subhead { break-after: avoid; page-break-after: avoid; }
     .row, .bar, .total, .note, .vcard, .block, tr {
       break-inside: avoid;
