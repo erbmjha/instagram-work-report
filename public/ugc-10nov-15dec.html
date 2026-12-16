@@ -74,6 +74,15 @@
   }
   .total span { color: var(--gold); letter-spacing: 0.12em; font-size: 12px; font-weight: 700; }
   .total b { font-size: 18px; }
+  .nums { display: flex; flex-direction: column; }
+  .nums h1 { font-size: 48px; }
+  .nums .stat { margin-top: auto; margin-bottom: auto; padding-bottom: 8vh; }
+  .nums .stat-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .nums .label { font-size: 22px; font-weight: 700; color: var(--teal); }
+  .nums .fig { font-size: 72px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.85; text-align: right; }
+  .nums .fig small { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .nums .track { height: 18px; margin-top: 18px; }
+  .nums .foot { margin-top: 0; }
   .pair { display: grid; gap: 12px; margin-top: 16px; }
   .pair div { background: #fff; border-top: 4px solid var(--coral); padding: 14px; }
   .pair b { font-size: 26px; color: var(--teal); }
@@ -179,6 +188,9 @@
       page-break-inside: auto;
     }
     h1 { font-size: 20pt !important; }
+    .nums .fig { font-size: 36pt; }
+    .nums .label { font-size: 16pt; }
+    .nums .track { height: 8pt; }
     h1, h2, .kicker, .intro, .subhead { break-after: avoid; page-break-after: avoid; }
     .row, .bar, .total, .note, .vcard, .block, tr {
       break-inside: avoid;
@@ -332,12 +344,13 @@
   <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">12</span></div>
 </section>
 
-<section class="slide light">
+<section class="slide light nums">
   <div class="kicker">CATEGORY WISE</div>
   <h1>The work, in numbers</h1>
-  <p class="intro">Each bar is how much of the plan is delivered. Views are shown where we have them.</p>
-  <div class="bar"><div class="top"><span>UGC videos</span><span>228<small>100% of 228</small></span></div><div class="track"><i style="width:100%"></i></div></div>
-  <div class="total"><b>Posts: 228</b></div>
+  <div class="stat">
+    <div class="stat-top"><span class="label">UGC videos</span><span class="fig">228<small>100% of 228</small></span></div>
+    <div class="track"><i style="width:100%"></i></div>
+  </div>
   <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">13</span></div>
 </section>
 
