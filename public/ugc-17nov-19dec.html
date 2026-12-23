@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Report · 17 Nov – 19 Dec 2026</title>
+<style>
+  :root {
+    --teal: #0f4c4c;
+    --teal-2: #14615f;
+    --coral: #e36a3a;
+    --gold: #f0b429;
+    --ivory: #fbf6ee;
+    --ink: #16302e;
+    --muted: #5d6f6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #082f2f;
+    color: var(--ink);
+  }
+  .slide {
+    min-height: 100vh;
+    padding: 28px 22px 36px;
+  }
+  .dark { background: var(--teal); color: #fbf6ee; }
+  .light { background: var(--ivory); color: var(--ink); }
+  .kicker {
+    font-size: 12px; letter-spacing: 0.18em; font-weight: 700; color: var(--coral);
+  }
+  .dark .kicker { color: var(--gold); }
+  h1 {
+    margin: 8px 0 0; font-size: 34px; line-height: 1; letter-spacing: -0.03em;
+  }
+  .light h1 { color: var(--teal); }
+  .intro { margin: 16px 0 0; font-size: 16px; line-height: 1.45; }
+  .dark .intro { color: #e7f3ef; }
+  .light .intro { color: #3d524e; }
+  .row, .block {
+    margin-top: 18px; padding-top: 16px;
+  }
+  .row { border-top: 1px solid rgba(255,255,255,0.22); }
+  .n { font-size: 20px; font-weight: 700; color: var(--coral); }
+  h2 { margin: 2px 0 6px; font-size: 18px; }
+  .row p, .block p { margin: 0; font-size: 15px; line-height: 1.45; }
+  .row p { color: #e7f3ef; }
+  .block {
+    background: #fff; border-left: 4px solid var(--teal);
+    padding: 14px 14px 14px 12px;
+  }
+  .block h2 { color: var(--teal); }
+  .block p { color: #3d524e; }
+  .hero {
+    margin-top: 22px; font-size: 46px; font-weight: 700;
+    letter-spacing: -0.04em; line-height: 0.95;
+  }
+  .sub { margin-top: 10px; font-size: 16px; line-height: 1.4; color: #e7f3ef; }
+  .tiles { display: grid; gap: 12px; margin-top: 22px; }
+  .tile { background: var(--teal-2); padding: 16px; }
+  .tile b { display: block; font-size: 26px; }
+  .tile span, .pair span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; }
+  .tile span { color: #e7f3ef; }
+  .bar { margin-top: 16px; }
+  .bar .top { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+  .bar small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; text-align: right; }
+  .track { height: 10px; background: #f3e3d4; border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--coral); }
+  .track.ink i { background: var(--teal); }
+  .total {
+    margin-top: 18px; background: var(--teal); color: #fbf6ee;
+    padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .total span { color: var(--gold); letter-spacing: 0.12em; font-size: 12px; font-weight: 700; }
+  .total b { font-size: 18px; }
+  .nums { display: flex; flex-direction: column; min-height: 100vh; }
+  .nums h1 { font-size: 48px; }
+  .nums .stat { margin-top: auto; margin-bottom: auto; width: 100%; }
+  .nums .stat-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .nums .label { font-size: 22px; font-weight: 700; color: var(--teal); }
+  .nums .label small { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .nums .fig { font-size: 88px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.85; text-align: right; color: var(--coral); }
+  .nums .fig small { display: block; margin-top: 10px; font-size: 22px; font-weight: 700; letter-spacing: 0; color: var(--coral); }
+  .nums .track { height: 18px; margin-top: 18px; }
+  .nums .foot { margin-top: 0; }
+  .pair { display: grid; gap: 12px; margin-top: 16px; }
+  .pair div { background: #fff; border-top: 4px solid var(--coral); padding: 14px; }
+  .pair b { font-size: 26px; color: var(--teal); }
+  .pair span { color: var(--muted); }
+  .note { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 18px; }
+  .vcard img { width: 100%; display: block; background: #000; }
+  .vcard .link { margin-top: 8px; font-size: 12px; line-height: 1.35; }
+  .vcard .link a { color: #f6d7a8; word-break: break-all; }
+  .vcard .views { margin-top: 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .vcard .gone { min-height: 180px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; background: #123c3c; color: #e7f3ef; }
+  .shot img { width: 100%; max-width: 280px; display: block; background: #000; }
+  .views { font-size: 32px; font-weight: 700; margin: 10px 0 2px; letter-spacing: -0.03em; }
+  .handle { font-size: 16px; color: #e7f3ef; }
+  .link { margin-top: 6px; font-size: 13px; }
+  .link a { color: #f6d7a8; word-break: break-all; }
+
+  .sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .sheet th { text-align: left; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d6b52; padding: 7px 6px; border-bottom: 2px solid var(--teal); white-space: nowrap; }
+  .sheet td { padding: 6px 6px; border-bottom: 1px solid #eadfce; vertical-align: top; }
+  .sheet tr.tot td { background: var(--teal); color: #fbf6ee; font-weight: 700; border: 0; }
+  .sheet a { color: #14615f; }
+  .day { margin-top: 22px; }
+  .day h2 { margin: 0; font-size: 16px; color: var(--teal); }
+  .scroll { overflow-x: auto; }
+  .subhead { margin: 26px 0 0; font-size: 20px; color: var(--teal); }
+  .foot {
+    margin-top: 28px; font-size: 11px; letter-spacing: 0.14em; font-weight: 700;
+    display: flex; justify-content: space-between;
+  }
+  .dark .foot { color: #d7ebe4; }
+  .light .foot { color: #8d6b52; }
+
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 28px;
+    position: relative;
+  }
+  .cover h1 { font-size: 42px; max-width: 16ch; }
+  .cover .date { margin-top: 14px; font-size: 18px; color: var(--gold); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+  .cover img {
+    width: min(82%, 560px); height: auto; margin: 36px 0 0;
+    border-radius: 0; object-fit: contain; background: #fff;
+  }
+  .cover .brand {
+    margin: 0; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; color: var(--gold);
+  }
+  .cover .foot { position: absolute; left: 28px; right: 28px; bottom: 28px; }
+  .end {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 28px;
+  }
+  .end h1 { font-size: 64px; color: var(--gold); letter-spacing: -0.03em; }
+  .end .date { margin-top: 16px; font-size: 18px; color: #fbf6ee; }
+  @media (min-width: 800px) {
+    body { background: #082f2f; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .slide { min-height: auto; padding: 48px 56px 40px; }
+    .tiles, .pair { grid-template-columns: 1fr 1fr; }
+    .shot { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
+    h1 { font-size: 44px; }
+    .hero { font-size: 72px; }
+    .nums { min-height: 100vh; }
+  }
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 16mm;
+      @bottom-left {
+        content: "CAMPAIGN REPORT";
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8pt;
+        letter-spacing: 0.14em;
+        color: #8d6b52;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        color: #5d6f6b;
+      }
+    }
+    html, body, .wrap { background: #fff !important; }
+    .wrap { max-width: none !important; margin: 0 !important; }
+    .slide {
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 6mm 8mm 4mm 12mm !important;
+    }
+    .cover { padding: 6mm 8mm !important; }
+    .nar h1 { font-size: 16pt !important; margin: 1mm 0 0 !important; }
+    .nar .intro { margin: 1.5mm 0 0 !important; font-size: 11pt !important; }
+    .nar .block { margin-top: 2.5mm !important; padding: 2.6mm 3mm !important; }
+    .nar h2 { font-size: 12.5pt !important; margin: 0 0 1mm !important; }
+    .nar .block p { font-size: 10.5pt !important; line-height: 1.32 !important; }
+    .nar .n { font-size: 12pt !important; }
+    .slide:not(.sheet) {
+      break-after: page;
+      page-break-after: always;
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    .slide.nar {
+      break-after: auto !important;
+      page-break-after: auto !important;
+      break-inside: auto !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .cover + .slide.nar { padding-top: 2mm !important; }
+    .slide.nar + .slide.nar > .kicker,
+    .slide.nar + .slide.nar > h1 { display: none !important; }
+    .nar .block { margin-top: 2mm !important; padding: 2.2mm 3mm !important; }
+    .slide.nums, .slide.shots, .slide.end { break-before: page; page-break-before: always; }
+    .slide.shots {
+      height: auto !important;
+      min-height: 0 !important;
+      display: block !important;
+      padding: 2mm 1mm 0 !important;
+      overflow: visible;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+    }
+    .slide.shots h1 { font-size: 16pt !important; margin: 0 !important; }
+    .slide.shots .kicker { margin-bottom: 0; }
+    .slide.shots .vgrid {
+      margin-top: 2.5mm;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2.5mm 4mm;
+    }
+    .slide.shots .vcard { min-height: 0; }
+    .slide.shots .vcard img {
+      width: 100%;
+      height: 100mm;
+      max-height: 100mm;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .slide.shots .vcard .link { margin-top: 0.8mm; font-size: 7.5pt; line-height: 1.15; }
+    .slide.end {
+      height: 262mm !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      break-after: auto !important;
+      page-break-after: auto !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+    }
+    .slide.end h1 { font-size: 54pt !important; color: #f0b429; margin: 0 !important; }
+    .slide.end .date { margin-top: 6mm; font-size: 14pt; color: #fbf6ee; }
+    .sheet {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    h1 { font-size: 20pt !important; }
+    .slide.nums {
+      height: 262mm !important;
+      min-height: 0 !important;
+      box-sizing: border-box;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+    }
+    .slide.nums .stat { margin: 0 !important; width: 100%; }
+    .nums .fig { font-size: 96pt; color: #e36a3a; line-height: 0.85; }
+    .nums .fig small { font-size: 22pt; }
+    .nums .label { font-size: 20pt; }
+    .nums .track { height: 10mm; margin-top: 8mm; }
+    h1, h2, .kicker, .intro, .subhead { break-after: avoid; page-break-after: avoid; }
+    .row, .bar, .total, .note, .vcard, .block, tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .day, .keep { break-inside: auto; page-break-inside: auto; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    .vgrid { grid-template-columns: 1fr 1fr; gap: 3mm 4mm; }
+    .vcard img { width: 100%; max-height: 90mm; object-fit: contain; object-position: top center; }
+    .vcard .link, .vcard .views { color: #fbf6ee; }
+    .vcard .views { font-size: 12pt; }
+    .sheet table { font-size: 9pt; margin-top: 1.5mm; }
+    .sheet th, .sheet td { padding: 1.15mm 1.5mm; }
+    .day { margin-top: 4mm; }
+    .day h2 { font-size: 12pt; }
+    .subhead { margin: 4mm 0 0; font-size: 13pt; }
+    .scroll { overflow: visible !important; }
+
+    .cover {
+      min-height: 250mm !important;
+      height: 250mm !important;
+      break-after: page;
+      page-break-after: always;
+    }
+    .cover img { width: 148mm; height: auto; max-height: 70mm; margin: 12mm 0 0; border-radius: 0; object-fit: contain; background: #fff; }
+    .cover h1 { font-size: 28pt !important; }
+    .cover .date { font-size: 14pt; color: #f0b429; text-decoration: underline; text-underline-offset: 3px; }
+    .cover .brand { font-size: 18pt; }
+    .foot { display: none !important; }
+    a { text-decoration: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="slide dark cover">
+  <h1>Instagram Campaign Report</h1>
+  <p class="date">Date: 17 Nov 2026 to 19 Dec 2026</p>
+  <img src="acquaint.png" alt="Acquaint Consultants">
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">1</span></div>
+</section>
+
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 01–05</div>
+  <h1>Narratives we ran</h1>
+  <p class="intro">17 November to 19 December, in the order they ran.</p>
+  <div class="block"><div class="n">01</div><h2>APEC Summit fact check (Rahul Gandhi)</h2><p>Rahul Gandhi’s line on the APEC summit was set against what the summit actually was.</p></div>
+  <div class="block"><div class="n">02</div><h2>PSU stocks rise</h2><p>Public sector stocks were up, against the pitch that the PSUs were being run down.</p></div>
+  <div class="block"><div class="n">03</div><h2>Stock market doing well</h2><p>The market itself was the answer to the doom line.</p></div>
+  <div class="block"><div class="n">04</div><h2>Gold dropped</h2><p>The fall in gold was used against the panic that the economy was slipping.</p></div>
+  <div class="block"><div class="n">05</div><h2>PM Modi saying no difference between IIT and ITI</h2><p>Skill and a degree were put on the same footing.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">2</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 06–10</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">06</div><h2>Attacked Congress for saying &quot;50 crore log gareebi se bahar aa gaye hain, toh unka 5 kilo muft raashan band karo. BPL card band karo.&quot;</h2><p>If 50 crore people are out of poverty, Congress said stop the 5 kilo free ration and close the BPL card.</p></div>
+  <div class="block"><div class="n">07</div><h2>SAD and BJP alliance in Punjab</h2><p>The SAD and BJP alliance was back as the partnership for Punjab.</p></div>
+  <div class="block"><div class="n">08</div><h2>Mumbai attack on 26/11 and exposed Congress</h2><p>The Mumbai attack was remembered, and Congress was exposed on how it was handled.</p></div>
+  <div class="block"><div class="n">09</div><h2>Delimitation &amp; Gerrymandering</h2><p>A fair seat revision was set against the charge that the map was being fixed.</p></div>
+  <div class="block"><div class="n">10</div><h2>FAQ on Delimitation</h2><p>A plain FAQ, so the revision of seats could be read without the scare line.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">3</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 11–15</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">11</div><h2>Women reservation and why Cong is against?</h2><p>The bill was set against Congress opposition to it.</p></div>
+  <div class="block"><div class="n">12</div><h2>South India gets better representation</h2><p>The south gets a better share, against the claim it would be written out.</p></div>
+  <div class="block"><div class="n">13</div><h2>Rahul Gandhi&#x27;s Economic Doomspinning Fails Again as India Grows 7.9%</h2><p>The doomspinning failed against 7.9 per cent growth.</p></div>
+  <div class="block"><div class="n">14</div><h2>Sonia became aura less, no power</h2><p>The power around her was gone.</p></div>
+  <div class="block"><div class="n">15</div><h2>Rahul is making Sonia run post to post in this age</h2><p>She was being sent from post to post at this age.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">4</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 16–20</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">16</div><h2>Even one person was left with Cong, that is Sonia, that also failed</h2><p>The last person left with Congress did not hold either.</p></div>
+  <div class="block"><div class="n">17</div><h2>Women Reservation made possible by PM Modi</h2><p>The reservation was made possible by him.</p></div>
+  <div class="block"><div class="n">18</div><h2>राहुल गांधी की महिला विरोधी नीतियों की लोकसभा में हार</h2><p>His stand against women did not survive the House.</p></div>
+  <div class="block"><div class="n">19</div><h2>Even the staunchest Darbari now realises that Rahul Gandhi is utterly incompetent</h2><p>Even his own side now sees that he is incompetent.</p></div>
+  <div class="block"><div class="n">20</div><h2>Rahul running all sides to get people on his side, helpless pappu</h2><p>He was running to every side to get people with him.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">5</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 21–25</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">21</div><h2>Supriya &amp; Kanimoze Called as Snakes</h2><p>The break inside the alliance was named out loud.</p></div>
+  <div class="block"><div class="n">22</div><h2>2 days pehle you went to Pawar and Stalin and today calling &quot;Gaddar&quot;</h2><p>Two days after going to Pawar and Stalin, they were called gaddar.</p></div>
+  <div class="block"><div class="n">23</div><h2>Modi – The True Democrat</h2><p>Set against the charge that the office was being run any other way.</p></div>
+  <div class="block"><div class="n">24</div><h2>Majority of 363 with 240 seats</h2><p>What that number says about the House.</p></div>
+  <div class="block"><div class="n">25</div><h2>3rd term coming out to be the best term so far</h2><p>The third term was coming out ahead of the ones before it.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">6</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 26–30</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">26</div><h2>End of Congress</h2><p>A party that no longer sets the terms of the fight.</p></div>
+  <div class="block"><div class="n">27</div><h2>Modi working style</h2><p>How the government is actually run.</p></div>
+  <div class="block"><div class="n">28</div><h2>Rahul lives in Delulu (Modi is scared)</h2><p>The claim that Modi is scared.</p></div>
+  <div class="block"><div class="n">29</div><h2>Rahul&#x27;s &quot;gubbara phatega&quot; claim</h2><p>The boast was set against what actually followed.</p></div>
+  <div class="block"><div class="n">30</div><h2>Atom bomb, hydrogen bomb, earthquake, janam patri boasts</h2><p>Each boast was named and left to stand on its own.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">7</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 31–35</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">31</div><h2>Trailer came but the movie never released</h2><p>The promise was made. The film never came.</p></div>
+  <div class="block"><div class="n">32</div><h2>Whole stadium chanted &quot;Modi Modi&quot; in Toronto, his global aura</h2><p>The stadium carried that global aura.</p></div>
+  <div class="block"><div class="n">33</div><h2>Turned a foreign hall into a family drawing room (double-double, masala chai)</h2><p>Double-double and masala chai, in a foreign hall.</p></div>
+  <div class="block"><div class="n">34</div><h2>We dream, we deliver</h2><p>The close of what was said in Canada.</p></div>
+  <div class="block"><div class="n">35</div><h2>Population comparison in Canada</h2><p>India’s scale, set against the room he was speaking to.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">8</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 36–40</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">36</div><h2>Achievements PM Modi spoke about in Canada</h2><p>What he listed from the stage in Canada.</p></div>
+  <div class="block"><div class="n">37</div><h2>What&#x27;s in it for you?</h2><p>The deal, taken down to the person reading it.</p></div>
+  <div class="block"><div class="n">38</div><h2>Canada imports $547 billion of goods, India sells it just $4.45 billion</h2><p>The gap between what Canada buys and what India sells it.</p></div>
+  <div class="block"><div class="n">39</div><h2>Have India&#x27;s earlier trade deals actually worked?</h2><p>Whether the old deals delivered.</p></div>
+  <div class="block"><div class="n">40</div><h2>How will Indian farmers benefit from the trade deals with Canada and the EU?</h2><p>What the farmer gets from the Canada and EU deals.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">9</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 41–45</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">41</div><h2>How can a trade deal bring investment and new opportunities to India?</h2><p>How a deal opens money and new work.</p></div>
+  <div class="block"><div class="n">42</div><h2>What does a trade deal have to do with an Indian worker?</h2><p>What it changes for the person who does the job.</p></div>
+  <div class="block"><div class="n">43</div><h2>What can India sell to Canada?</h2><p>The goods that can actually go.</p></div>
+  <div class="block"><div class="n">44</div><h2>Trading on India&#x27;s Terms, Safeguarding Indian Farmers!</h2><p>The deal on India’s terms, and the farmer kept safe.</p></div>
+  <div class="block"><div class="n">45</div><h2>What&#x27;s in India-US Deal for Indian Businesses, Workers and Entrepreneurs?</h2><p>What business, work and enterprise get from it.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">10</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 46–50</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">46</div><h2>Just 1% More, $30 Billion (₹2.7 lakh crore) More for India!</h2><p>A one per cent shift, about ₹2.7 lakh crore more.</p></div>
+  <div class="block"><div class="n">47</div><h2>Modi&#x27;s Art of the Deal</h2><p>How the deal was made.</p></div>
+  <div class="block"><div class="n">48</div><h2>Time, Terminology and Babudom: Modi&#x27;s Playbook to Outsmart Trump</h2><p>The playbook used to outsmart Trump.</p></div>
+  <div class="block"><div class="n">49</div><h2>Congress&#x27;s Masterclass in Contradiction on US-India Deal: Attack First, Facts Optional</h2><p>Congress contradicted itself. The attack came before the facts.</p></div>
+  <div class="block"><div class="n">50</div><h2>Reply to Rahul: Congress said it&#x27;s against farmers, PM Modi clarified it protects farmers</h2><p>Congress said it hurt farmers. The clarification was that it protects them.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">11</span></div>
+</section>
+<section class="slide light nar">
+  <div class="kicker">17 NOV – 19 DEC · 51</div>
+  <h1>Narratives we ran</h1>
+  <div class="block"><div class="n">51</div><h2>Prime Minister Narendra Modi visited the historic Khalsa Diwan Gurudwara in Manila, Philippines</h2><p>The visit to the Khalsa Diwan Gurudwara in Manila.</p></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">12</span></div>
+</section>
+
+<section class="slide light nums">
+  <div class="kicker">CATEGORY WISE</div>
+  <h1>The work, in numbers</h1>
+  <div class="stat">
+    <div class="stat-top"><span class="label">UGC videos<small>255 · 100% of 255</small></span><span class="fig">35.8<small>million views</small></span></div>
+    <div class="track"><i style="width:100%"></i></div>
+  </div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">13</span></div>
+</section>
+
+<section class="slide dark shots">
+  <div class="kicker">01–04</div>
+  <h1>Viral Posts [Out of Many]</h1>
+  <div class="vgrid">
+    <div class="vcard"><img src="/reports/shots/DgC6em_ytT9.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgC6em_ytT9/">instagram.com/reel/DgC6em_ytT9</a></div><div class="views">2.7 million views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgMmuHuoGCF.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgMmuHuoGCF/">instagram.com/reel/DgMmuHuoGCF</a></div><div class="views">592k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgAAA3qhHIQ.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgAAA3qhHIQ/">instagram.com/reel/DgAAA3qhHIQ</a></div><div class="views">302k views</div></div>
+    <div class="vcard"><img src="/reports/shots/Dg5EdY5hmFa.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/Dg5EdY5hmFa/">instagram.com/reel/Dg5EdY5hmFa</a></div><div class="views">279k views</div></div>
+  </div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">14</span></div>
+</section>
+<section class="slide dark shots">
+  <div class="kicker">05–08</div>
+  <h1>Viral Posts [Out of Many]</h1>
+  <div class="vgrid">
+    <div class="vcard"><img src="/reports/shots/DgjbIzjKXoj.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgjbIzjKXoj/">instagram.com/reel/DgjbIzjKXoj</a></div><div class="views">317k views</div></div>
+    <div class="vcard"><img src="/reports/shots/Df9TNIvILMo.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/Df9TNIvILMo/">instagram.com/reel/Df9TNIvILMo</a></div><div class="views">240k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgdBNOBoKLR.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgdBNOBoKLR/">instagram.com/reel/DgdBNOBoKLR</a></div><div class="views">177k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgMxLwyMB_E.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgMxLwyMB_E/">instagram.com/reel/DgMxLwyMB_E</a></div><div class="views">444k views</div></div>
+  </div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">15</span></div>
+</section>
+<section class="slide dark shots">
+  <div class="kicker">09–12</div>
+  <h1>Viral Posts [Out of Many]</h1>
+  <div class="vgrid">
+    <div class="vcard"><img src="/reports/shots/DgMJA0hABqp.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgMJA0hABqp/">instagram.com/reel/DgMJA0hABqp</a></div><div class="views">181k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgMQjkdyMPs.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgMQjkdyMPs/">instagram.com/reel/DgMQjkdyMPs</a></div><div class="views">213k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgUSrvWsVBV.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgUSrvWsVBV/">instagram.com/reel/DgUSrvWsVBV</a></div><div class="views">319k views</div></div>
+    <div class="vcard"><img src="/reports/shots/DgMJYDDpyLB.jpg" alt=""><div class="link"><a href="https://www.instagram.com/reel/DgMJYDDpyLB/">instagram.com/reel/DgMJYDDpyLB</a></div><div class="views">395k views</div></div>
+  </div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">16</span></div>
+</section>
+
+
+<section class="slide light sheet">
+  <div class="kicker">UGC VIDEOS · 17 NOV – 19 DEC 2026</div>
+  <h1>Date wise</h1>
+  <p class="intro">Count for each day, 17 Nov to 19 Dec. Only days with a UGC video are listed.</p>
+  <div class="keep"><div class="scroll"><table>
+  <thead><tr><th>Date</th><th>UGC</th></tr></thead>
+  <tbody>
+  <tr><td>17 Nov</td><td>5</td></tr><tr><td>19 Nov</td><td>1</td></tr><tr><td>20 Nov</td><td>5</td></tr><tr><td>21 Nov</td><td>8</td></tr><tr><td>22 Nov</td><td>8</td></tr><tr><td>23 Nov</td><td>6</td></tr><tr><td>24 Nov</td><td>2</td></tr><tr><td>26 Nov</td><td>48</td></tr><tr><td>28 Nov</td><td>22</td></tr><tr><td>29 Nov</td><td>12</td></tr><tr><td>30 Nov</td><td>25</td></tr><tr><td>1 Dec</td><td>10</td></tr><tr><td>2 Dec</td><td>7</td></tr><tr><td>3 Dec</td><td>8</td></tr><tr><td>4 Dec</td><td>6</td></tr><tr><td>5 Dec</td><td>7</td></tr><tr><td>6 Dec</td><td>6</td></tr><tr><td>10 Dec</td><td>6</td></tr><tr><td>12 Dec</td><td>12</td></tr><tr><td>13 Dec</td><td>10</td></tr><tr><td>15 Dec</td><td>15</td></tr><tr><td>17 Dec</td><td>13</td></tr><tr><td>18 Dec</td><td>8</td></tr><tr><td>19 Dec</td><td>5</td></tr><tr class="tot"><td>Total</td><td>255</td></tr>
+  </tbody></table></div></div>
+  <div class="keep"><h2 class="subhead">UGC videos by followers</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Followers</th><th>Videos</th></tr></thead>
+  <tbody>
+<tr><td>20–50k</td><td>46</td></tr><tr><td>50–100k</td><td>61</td></tr><tr><td>100–200k</td><td>89</td></tr><tr><td>200–500k</td><td>59</td></tr><tr class="tot"><td>UGC total</td><td>255</td></tr>
+  </tbody></table></div></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">17</span></div>
+</section>
+
+<section class="slide light sheet">
+  <div class="kicker">UGC VIDEOS</div>
+  <h1>UGC videos</h1>
+  <p class="intro">Every UGC video in this period, with the handle and the follower band.</p>
+  <div class="day keep"><h2>17 Nov · 5</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>learnwadarsh</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df1s6YyhldX/?vrfl=empsMTJicjVlb3Jr">instagram.com/reel/Df1s6YyhldX</a></td></tr><tr><td>2</td><td>bas_priya_bas</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df1sqXKA9PU/?exln=MTEzcjVrZjJ3YnpjdA==">instagram.com/reel/Df1sqXKA9PU</a></td></tr><tr><td>3</td><td>tumharisakkuu</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df2BcAkTm-n/?vrfl=OHdzZjB0Mm5saWg3">instagram.com/reel/Df2BcAkTm-n</a></td></tr><tr><td>4</td><td>the_lni_network</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df1jBkkvdc0/?vrfl=MWtpN2I3Z2ZvMTM=">instagram.com/reel/Df1jBkkvdc0</a></td></tr><tr><td>5</td><td>tiwaritasveer</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df1r37RTD9F/?srtk=MTRseXhmZzhhcHIyYw==">instagram.com/reel/Df1r37RTD9F</a></td></tr></tbody></table></div></div><div class="day keep"><h2>19 Nov · 1</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>swaniyaa</td><td>200–500k</td><td><a href="https://www.instagram.com/p/Df6a0m-Baso/">instagram.com/p/Df6a0m-Baso</a></td></tr></tbody></table></div></div><div class="day keep"><h2>20 Nov · 5</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Df9TNIvILMo/">instagram.com/reel/Df9TNIvILMo</a></td></tr><tr><td>2</td><td>sam.is.workingout</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Df9OnpsuuG4/">instagram.com/reel/Df9OnpsuuG4</a></td></tr><tr><td>3</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Df9c3NahVFb/">instagram.com/reel/Df9c3NahVFb</a></td></tr><tr><td>4</td><td>tiwaritasveer</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df9bxPmTgGn/">instagram.com/reel/Df9bxPmTgGn</a></td></tr><tr><td>5</td><td>updates.kritika</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df9i-cLzQFA/">instagram.com/reel/Df9i-cLzQFA</a></td></tr></tbody></table></div></div><div class="day keep"><h2>21 Nov · 8</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>learnwadarsh</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgAAA3qhHIQ/">instagram.com/reel/DgAAA3qhHIQ</a></td></tr><tr><td>2</td><td>tumharisakkuu</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df_1kMLuSJR/">instagram.com/reel/Df_1kMLuSJR</a></td></tr><tr><td>3</td><td>journo.jayanti</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Df_vvndBD_3/">instagram.com/reel/Df_vvndBD_3</a></td></tr><tr><td>4</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgACQZmvFMf/">instagram.com/reel/DgACQZmvFMf</a></td></tr><tr><td>5</td><td>anchor_vidushimishra</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgAcCSUMrUu/">instagram.com/reel/DgAcCSUMrUu</a></td></tr><tr><td>6</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Df_zI-NhJ6o/">instagram.com/reel/Df_zI-NhJ6o</a></td></tr><tr><td>7</td><td>bas_priya_bas</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Df_8tf2gHUx/">instagram.com/reel/Df_8tf2gHUx</a></td></tr><tr><td>8</td><td>neeshu_sharma26</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgAdcqTyd-V/">instagram.com/reel/DgAdcqTyd-V</a></td></tr></tbody></table></div></div><div class="day keep"><h2>22 Nov · 8</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgC6em_ytT9/">instagram.com/reel/DgC6em_ytT9</a></td></tr><tr><td>2</td><td>nationknock</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgC8MjLTglv/">instagram.com/reel/DgC8MjLTglv</a></td></tr><tr><td>3</td><td>learn.with_kk</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgDE1gER12Q/">instagram.com/reel/DgDE1gER12Q</a></td></tr><tr><td>4</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgC2hfbswWZ/">instagram.com/reel/DgC2hfbswWZ</a></td></tr><tr><td>5</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgCtqN_PCBc/">instagram.com/reel/DgCtqN_PCBc</a></td></tr><tr><td>6</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgCkHoxMFh-/">instagram.com/reel/DgCkHoxMFh-</a></td></tr><tr><td>7</td><td>sandhyaarise</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgCmwSWTiEx/">instagram.com/reel/DgCmwSWTiEx</a></td></tr><tr><td>8</td><td>neeshu_sharma26</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgCwH4Sqv9J/">instagram.com/reel/DgCwH4Sqv9J</a></td></tr></tbody></table></div></div><div class="day keep"><h2>23 Nov · 6</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>politicallymoule</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgFUCZ3J0cx/?knvt=MTk4dnN3c2lwN2I2Ng%3D%3D">instagram.com/reel/DgFUCZ3J0cx</a></td></tr><tr><td>2</td><td>swaniyaa</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgEx-_fMtaG/">instagram.com/reel/DgEx-_fMtaG</a></td></tr><tr><td>3</td><td>finskep_hindi</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgFaaKJSv7T/">instagram.com/reel/DgFaaKJSv7T</a></td></tr><tr><td>4</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgFe970SqVI/">instagram.com/reel/DgFe970SqVI</a></td></tr><tr><td>5</td><td>priyankadubey.in</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgFWN6Ys84I/?avpt=dDl1eTVhNG85NXJu">instagram.com/reel/DgFWN6Ys84I</a></td></tr><tr><td>6</td><td>vibhormalik7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgFR-tbR1TE/?jplx=MTVscHVxbDlrNzRlbg==">instagram.com/reel/DgFR-tbR1TE</a></td></tr></tbody></table></div></div><div class="day keep"><h2>24 Nov · 2</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>batao_yar</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgIEWMEzf_E/">instagram.com/reel/DgIEWMEzf_E</a></td></tr><tr><td>2</td><td>bas_priya_bas</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgIY_b7NxnY/">instagram.com/reel/DgIY_b7NxnY</a></td></tr></tbody></table></div></div><div class="day keep"><h2>26 Nov · 48</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>indiainaminute</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMmuHuoGCF/?knvt=MWc2NjhlZnhwZXlkMA==">instagram.com/reel/DgMmuHuoGCF</a></td></tr><tr><td>2</td><td>rheaakhanolkar</td><td>50–100k</td><td><a href="https://www.instagram.com/share/_jLlnmAdQ">instagram.com/share/_jLlnmAdQ</a></td></tr><tr><td>3</td><td>factualintellectual</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMJA0hABqp">instagram.com/reel/DgMJA0hABqp</a></td></tr><tr><td>4</td><td>nileshdubey05</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgMQjkdyMPs/?evlk=ZTU5amY1NnkyNW1n">instagram.com/reel/DgMQjkdyMPs</a></td></tr><tr><td>5</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgMJYDDpyLB/?fqnt=eWN1c3V6cDUzbzc3">instagram.com/reel/DgMJYDDpyLB</a></td></tr><tr><td>6</td><td>_sonia.chauhan_</td><td>100–200k</td><td><a href="https://www.instagram.com/share/BAI2EboSvq">instagram.com/share/BAI2EboSvq</a></td></tr><tr><td>7</td><td>tumharisakkuu</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMbWrlzvah/?gwpx=MWtscGFpMmZuZ2VkNA==">instagram.com/reel/DgMbWrlzvah</a></td></tr><tr><td>8</td><td>sam.is.workingout</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMNlmzOtmn/?lqvp=YjNiZ3Z3aGlzcXZm">instagram.com/reel/DgMNlmzOtmn</a></td></tr><tr><td>9</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgNEVJ0ypyS/?hvrq=anQ4cHQzN2xxYWJr">instagram.com/reel/DgNEVJ0ypyS</a></td></tr><tr><td>10</td><td>drishti.says.hi</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgNeYoOKLwJ/?bqrl=aHVpYjNxMjFmN290">instagram.com/reel/DgNeYoOKLwJ</a></td></tr><tr><td>11</td><td>nilukutan</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMZVgLz6n0/?dmpr=MWE5Mzl3Y28wdjdpbA==">instagram.com/reel/DgMZVgLz6n0</a></td></tr><tr><td>12</td><td>digitalindianyt</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgMa9hrSo6U/">instagram.com/reel/DgMa9hrSo6U</a></td></tr><tr><td>13</td><td>finskepmediastudies</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMI-GBzCA_/?jplx=MTZ4MXE0ajdrMzlscQ==">instagram.com/reel/DgMI-GBzCA_</a></td></tr><tr><td>14</td><td>akash.decodes</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMFd8ui8A_/?fqnt=MXhjZzdjM25mNGNuNQ==">instagram.com/reel/DgMFd8ui8A_</a></td></tr><tr><td>15</td><td>shejal_bhadouria</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgMU3zKSjOl/?hvrq=MTEybTRjb2xiZDFz">instagram.com/reel/DgMU3zKSjOl</a></td></tr><tr><td>16</td><td>vibhormalik7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgMbB84x8K0/?utm_source=ig_web_copy_link&amp;dmpr=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">instagram.com/reel/DgMbB84x8K0</a></td></tr><tr><td>17</td><td>tyagisachin04</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMuQDhqXaf/?lqvp=eXV3M3p1MTJyOHA1">instagram.com/reel/DgMuQDhqXaf</a></td></tr><tr><td>18</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMkBTUzd_N/?jplx=MWkwYmNwMGloanhpcw==">instagram.com/reel/DgMkBTUzd_N</a></td></tr><tr><td>19</td><td>kavitaa.patil</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMMH79NcJG/?gwpx=ZWcyNDRoMmxjcWhl">instagram.com/reel/DgMMH79NcJG</a></td></tr><tr><td>20</td><td>ekta_kasanaa</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgMR2a4pDpq/?evlk=MTNocDZjZ3ZxNXppZw==">instagram.com/reel/DgMR2a4pDpq</a></td></tr><tr><td>21</td><td>the_brown_perspective</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMJ1Q6R5ju/">instagram.com/reel/DgMJ1Q6R5ju</a></td></tr><tr><td>22</td><td>ayatithakurr</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMgCPjyWNR/?bqrl=bjQwZXEydTEwaXBs">instagram.com/reel/DgMgCPjyWNR</a></td></tr><tr><td>23</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgM0yGuvN1r/?lqvp=aG0zZDl0ZzNnNGky">instagram.com/reel/DgM0yGuvN1r</a></td></tr><tr><td>24</td><td>neha_.mishra</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMRD4tNLwT/">instagram.com/reel/DgMRD4tNLwT</a></td></tr><tr><td>25</td><td>all_okhaii</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMwWRIBueV/?knvt=ejRjNGYzYmJsdjk1">instagram.com/reel/DgMwWRIBueV</a></td></tr><tr><td>26</td><td>explorerenny</td><td>100–200k</td><td><a href="https://www.instagram.com/share/_qB68i0xs">instagram.com/share/_qB68i0xs</a></td></tr><tr><td>27</td><td>mishraunfilteredd</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgNAjgHoXiW/?gwpx=MWtrenNoeDUxZ254OQ==">instagram.com/reel/DgNAjgHoXiW</a></td></tr><tr><td>28</td><td>learnwadarsh</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgNM8AiRlVE/?gwpx=NHF4cGM0OHBicWdx">instagram.com/reel/DgNM8AiRlVE</a></td></tr><tr><td>29</td><td>thegallantlady_</td><td>50–100k</td><td><a href="https://www.instagram.com/share/_8mvKw-KY">instagram.com/share/_8mvKw-KY</a></td></tr><tr><td>30</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMi3cMSwQs/?fqnt=MWVtcDl5cWR1bHN4eQ==">instagram.com/reel/DgMi3cMSwQs</a></td></tr><tr><td>31</td><td>adv.ashutosh_</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgMRJBBAFJ2/?jplx=MWgzYmp0N3ZleHV4aw==">instagram.com/reel/DgMRJBBAFJ2</a></td></tr><tr><td>32</td><td>sarshaunfiltered</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMkOfhP8AM/">instagram.com/reel/DgMkOfhP8AM</a></td></tr><tr><td>33</td><td>opinion_booth</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMNowxT0OM/">instagram.com/reel/DgMNowxT0OM</a></td></tr><tr><td>34</td><td>iamvloggerbabua</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgNdMVXzYsB/?gwpx=MWlkcGZvaHM5cWFveA==">instagram.com/reel/DgNdMVXzYsB</a></td></tr><tr><td>35</td><td>devraj_divan</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMil0dz-zv/?hvrq=eTU4ZDVjaXE0dnBh">instagram.com/reel/DgMil0dz-zv</a></td></tr><tr><td>36</td><td>ishitarawat01</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMijtmTx5k/?lqvp=b2F1NWQ3cWU4dzl3">instagram.com/reel/DgMijtmTx5k</a></td></tr><tr><td>37</td><td>dandyprit</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMKzGyNu_K/?lqvp=MXUxaGM1ZW8yZGs1cQ==">instagram.com/reel/DgMKzGyNu_K</a></td></tr><tr><td>38</td><td>himani.speaks.raw</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMJCXRIbtW/">instagram.com/reel/DgMJCXRIbtW</a></td></tr><tr><td>39</td><td>batao_yar</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgMMlIlBbrS/?fqnt=cWxyNjdybzE2ajll">instagram.com/reel/DgMMlIlBbrS</a></td></tr><tr><td>40</td><td>nittin_dev</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgNwp9WgHA_/">instagram.com/reel/DgNwp9WgHA_</a></td></tr><tr><td>41</td><td>ripam.speaks_</td><td>50–100k</td><td><a href="https://www.instagram.com/share/_9nr-NDGQ">instagram.com/share/_9nr-NDGQ</a></td></tr><tr><td>42</td><td>tanvidiearies_official</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgNYR-2B2DA/?utm_source=ig_web_copy_link&amp;cnvx=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">instagram.com/reel/DgNYR-2B2DA</a></td></tr><tr><td>43</td><td>preetiyadavx</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgMlcJzvFwU/">instagram.com/reel/DgMlcJzvFwU</a></td></tr><tr><td>44</td><td>sanatanisid7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgMNi5dCzv_/?avpt=b2pyY2Q5M2dzbjBn">instagram.com/reel/DgMNi5dCzv_</a></td></tr><tr><td>45</td><td>missayodhyaa</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgNsg9yyaaC/?knvt=cTFxOXVwNTMwODdy">instagram.com/reel/DgNsg9yyaaC</a></td></tr><tr><td>46</td><td>vyas_prathamm</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgNFNvkJKo9/?evlk=MWdjbGV6cmx5bWt5Zw==">instagram.com/reel/DgNFNvkJKo9</a></td></tr><tr><td>47</td><td>renubhatii</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgMgvInhmfV/?jplx=MWMxbzI1cTJndHIwNw==">instagram.com/reel/DgMgvInhmfV</a></td></tr><tr><td>48</td><td>politicallymoule</td><td>100–200k</td><td><a href="https://www.instagram.com/share/BBOnstVa-0">instagram.com/share/BBOnstVa-0</a></td></tr></tbody></table></div></div><div class="day keep"><h2>28 Nov · 22</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>learnwadarsh</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgSdEBjhoDR/?gwpx=d3p4ZmpldGc4NmZn">instagram.com/reel/DgSdEBjhoDR</a></td></tr><tr><td>2</td><td>nittin_dev</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgST_kIAIvR/?cnvx=MXMzeTJpeHRrNDk2Mw==">instagram.com/reel/DgST_kIAIvR</a></td></tr><tr><td>3</td><td>rheaakhanolkar</td><td>50–100k</td><td><a href="https://www.instagram.com/share/BCSLNS1rUl">instagram.com/share/BCSLNS1rUl</a></td></tr><tr><td>4</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgStc9tv56y/?hvrq=azBkcm1lczJ5ZzF2">instagram.com/reel/DgStc9tv56y</a></td></tr><tr><td>5</td><td>tumharisakkuu</td><td>20–50k</td><td><a href="https://www.instagram.com/reels/DgR8hL7NgoM/">instagram.com/reels/DgR8hL7NgoM</a></td></tr><tr><td>6</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgRo_RtBLaR/?jplx=Z2ZmZHc5dDBxOHZ2">instagram.com/reel/DgRo_RtBLaR</a></td></tr><tr><td>7</td><td>indiainaminute</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgRzFDaSpFH/?cnvx=OHEwd3drdzl1a2pq">instagram.com/reel/DgRzFDaSpFH</a></td></tr><tr><td>8</td><td>_rekha_speaks_</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgRokmCypXF/?dmpr=ZTU0NGd6ZWF2aDlv">instagram.com/reel/DgRokmCypXF</a></td></tr><tr><td>9</td><td>tyagisachin04</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgSbiRvq6AR/?evlk=MTVoaWh2OWExd3ZibA==">instagram.com/reel/DgSbiRvq6AR</a></td></tr><tr><td>10</td><td>ayatithakurr</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgRtI73Sfo5/">instagram.com/reel/DgRtI73Sfo5</a></td></tr><tr><td>11</td><td>shejal_bhadouria</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgRkcK7xlBw/?jplx=bWRicHQyZmd2cGFx">instagram.com/reel/DgRkcK7xlBw</a></td></tr><tr><td>12</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgSLDvosgMV/?gwpx=MXBtaG8xOWNtb3Foaw==">instagram.com/reel/DgSLDvosgMV</a></td></tr><tr><td>13</td><td>sandhyaarise</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgSacBKTiGD/?jplx=MTl3YzlmdGxvMmVnMw==">instagram.com/reel/DgSacBKTiGD</a></td></tr><tr><td>14</td><td>vaishnavipathakk9</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgSNgyxyzVD/?fqnt=MWF1YzlmNnFsNHVucw==">instagram.com/reel/DgSNgyxyzVD</a></td></tr><tr><td>15</td><td>sabkaushalmangal</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgSLOYmJ89-/?gwpx=MXNhbm1ud3p2MG0xaw==">instagram.com/reel/DgSLOYmJ89-</a></td></tr><tr><td>16</td><td>ishitarawat01</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgSZ4YFz1Ek/?lqvp=NDkzd2xhN2hqZm03">instagram.com/reel/DgSZ4YFz1Ek</a></td></tr><tr><td>17</td><td>drishti.says.hi</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgRohKwqyBl/?jplx=MTJ1dHN4cG5vM3hqaA==">instagram.com/reel/DgRohKwqyBl</a></td></tr><tr><td>18</td><td>bas_priya_bas</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgSS59GgADV/?dmpr=MThmZDNwamxrczh5ZQ==">instagram.com/reel/DgSS59GgADV</a></td></tr><tr><td>19</td><td>tanvidiearies_official</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgRujy1PM47/?utm_source=ig_web_copy_link&amp;cnvx=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">instagram.com/reel/DgRujy1PM47</a></td></tr><tr><td>20</td><td>missayodhyaa</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgRhIwFMNEH/?hvrq=NzV0OXEyaTUxYnFn">instagram.com/reel/DgRhIwFMNEH</a></td></tr><tr><td>21</td><td>renubhatii</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgRetXtBIIk/?fqnt=MXZieXlnY2tkcnk1ZQ==">instagram.com/reel/DgRetXtBIIk</a></td></tr><tr><td>22</td><td>nationknock</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgSb8TyTbcF/?hvrq=MW9meXBoaWN4bGQyZQ==">instagram.com/reel/DgSb8TyTbcF</a></td></tr></tbody></table></div></div><div class="day keep"><h2>29 Nov · 12</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>rheaakhanolkar</td><td>50–100k</td><td><a href="https://www.instagram.com/share/BBtBO5Z1k-">instagram.com/share/BBtBO5Z1k-</a></td></tr><tr><td>2</td><td>swaniyaa</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgT3S95B8DA/?fqnt=ZXNja3JkZjk4NmQy">instagram.com/reel/DgT3S95B8DA</a></td></tr><tr><td>3</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgUqzD8OnpP/?lqvp=MWdkeGU1cXVxaWpqbw==">instagram.com/reel/DgUqzD8OnpP</a></td></tr><tr><td>4</td><td>drishti.says.hi</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgUL-oxqN-j/?fqnt=MTNicWVwN3B6NGIycQ==">instagram.com/reel/DgUL-oxqN-j</a></td></tr><tr><td>5</td><td>shejal_bhadouria</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgULMPCxDXn/?fqnt=aTdobWVmbDZrcHB5">instagram.com/reel/DgULMPCxDXn</a></td></tr><tr><td>6</td><td>ayatithakurr</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgUSRMDyQ7G/?knvt=NWdzaXM0dDI0anhn">instagram.com/reel/DgUSRMDyQ7G</a></td></tr><tr><td>7</td><td>kavitaa.patil</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgT-AF4N9Ps/?gwpx=bXpncjZoOWp5M25j">instagram.com/reel/DgT-AF4N9Ps</a></td></tr><tr><td>8</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgURSP_SX_e/?dmpr=MXZycHp2aGFjMmtocg==">instagram.com/reel/DgURSP_SX_e</a></td></tr><tr><td>9</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgUFp9eyPqg/?gwpx=MTFiMWhkaTJxeDEzZA==">instagram.com/reel/DgUFp9eyPqg</a></td></tr><tr><td>10</td><td>thegallantlady_</td><td>50–100k</td><td><a href="https://www.instagram.com/share/BAHhdmhnHt">instagram.com/share/BAHhdmhnHt</a></td></tr><tr><td>11</td><td>missayodhyaa</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgUfjn6R85_/?fqnt=M256OWxkNG1tZ3Z2">instagram.com/reel/DgUfjn6R85_</a></td></tr><tr><td>12</td><td>renubhatii</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgUFjK8Bx0f/?jplx=YWZ1anloNmlibWF4">instagram.com/reel/DgUFjK8Bx0f</a></td></tr></tbody></table></div></div><div class="day keep"><h2>30 Nov · 25</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>swaniyaa</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgWmMuJMljF/?jplx=dnF2aThhdzlnbWh1">instagram.com/reel/DgWmMuJMljF</a></td></tr><tr><td>2</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgXqTG8sx5M/?dmpr=MTQxMzRpZTFiN3RrYw==">instagram.com/reel/DgXqTG8sx5M</a></td></tr><tr><td>3</td><td>vibhormalik7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgX1n1MRMer/?bqrl=MTdpN3k1dXI5d3NmdA==">instagram.com/reel/DgX1n1MRMer</a></td></tr><tr><td>4</td><td>journo.jayanti</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgXraYyh3XM/?knvt=MXZweGR0d3pjMjU4eA==">instagram.com/reel/DgXraYyh3XM</a></td></tr><tr><td>5</td><td>imtanupandey</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgW2FcaBHT4/?hvrq=MTJmbHo3ajUxZm45OQ==">instagram.com/reel/DgW2FcaBHT4</a></td></tr><tr><td>6</td><td>kavitaa.patil</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgX2ZRCNmoV/?hvrq=MWVrNHc0OTkyOG8weg==">instagram.com/reel/DgX2ZRCNmoV</a></td></tr><tr><td>7</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgXraOZvj5o/?jplx=MTJyOXA3bXo5b3l4Yw==">instagram.com/reel/DgXraOZvj5o</a></td></tr><tr><td>8</td><td>anchor_vidushimishra</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgXsoaWSUoD/?knvt=MXNmcXkzcXkza25ocA==">instagram.com/reel/DgXsoaWSUoD</a></td></tr><tr><td>9</td><td>mohitrahujaofficial</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXoN0YTUQ-/?fqnt=bWNqenBxZWk5bXVh">instagram.com/reel/DgXoN0YTUQ-</a></td></tr><tr><td>10</td><td>sam.is.workingout</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgX6ONfTz66/?avpt=bnE3emVnNDNzOGRj">instagram.com/reel/DgX6ONfTz66</a></td></tr><tr><td>11</td><td>namita_dixit9310</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgXwyZEhwlv/?cnvx=d2Q0azQ3OTdhZmZ4">instagram.com/reel/DgXwyZEhwlv</a></td></tr><tr><td>12</td><td>factualintellectual</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgXtI9mAqaF">instagram.com/reel/DgXtI9mAqaF</a></td></tr><tr><td>13</td><td>nationknock</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgXpcGOzOq0/?hvrq=bW5ud25jZTAxYTZs">instagram.com/reel/DgXpcGOzOq0</a></td></tr><tr><td>14</td><td>truthdropper2.9</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXozISgQhu/?dmpr=cDY4bzY2d2ZiM3oy">instagram.com/reel/DgXozISgQhu</a></td></tr><tr><td>15</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgW-ngQSkiw/?fqnt=MWY2MXd4dzhicWhtNA==">instagram.com/reel/DgW-ngQSkiw</a></td></tr><tr><td>16</td><td>harsh.chawla14</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXzIJpyqls/?fqnt=MmtlNWpicGwybXh6">instagram.com/reel/DgXzIJpyqls</a></td></tr><tr><td>17</td><td>saurabhspeaksdharma</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXuB3ahVnV/?fqnt=MTl1aThkYzV0MmllcQ==">instagram.com/reel/DgXuB3ahVnV</a></td></tr><tr><td>18</td><td>thebharatify</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgX4qf3SUh7/?gwpx=cjBvajhyMjVocHZh">instagram.com/reel/DgX4qf3SUh7</a></td></tr><tr><td>19</td><td>maga_dh123</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgXqQe5B7vb/?fqnt=cWoyZ213aDVqZTR3">instagram.com/reel/DgXqQe5B7vb</a></td></tr><tr><td>20</td><td>indiainaminute</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXoEKFyrkp/?lqvp=MXMwaXpkcXZvd3Vqbg==">instagram.com/reel/DgXoEKFyrkp</a></td></tr><tr><td>21</td><td>batao_yar</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgXxKY2TvqF/?lqvp=bGh6encybDV4NXZv">instagram.com/reel/DgXxKY2TvqF</a></td></tr><tr><td>22</td><td>decodewithadarsh</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgX0N3eS7Td/?evlk=MTZldDV3N2l4M2pybQ==">instagram.com/reel/DgX0N3eS7Td</a></td></tr><tr><td>23</td><td>moneykushal</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgX9atASE4Y/?bqrl=ODA2NTkxaTRhZ3Q1">instagram.com/reel/DgX9atASE4Y</a></td></tr><tr><td>24</td><td>neeshu_sharma26</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgX2CtASqdg/?hvrq=cG83cnB4NnhteWZo">instagram.com/reel/DgX2CtASqdg</a></td></tr><tr><td>25</td><td>prateekvidrohi</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgYBGBdxnzO/">instagram.com/reel/DgYBGBdxnzO</a></td></tr></tbody></table></div></div><div class="day keep"><h2>1 Dec · 10</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>itsanamikaverse</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dgaco8QT8Ob/?hvrq=MWFyd3cyaWgxZzludw==">instagram.com/reel/Dgaco8QT8Ob</a></td></tr><tr><td>2</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgZ7XREoCom/?hvrq=MXdqNzNqbjYwYWowYw==">instagram.com/reel/DgZ7XREoCom</a></td></tr><tr><td>3</td><td>mahimakanwar09</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgabcxyhXVw/?lqvp=MThhaGd6aHlkc2YzMg==">instagram.com/reel/DgabcxyhXVw</a></td></tr><tr><td>4</td><td>journalist_rajni</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgaOco3BCu4/?bqrl=bm54aXpwdmR6YTZv">instagram.com/reel/DgaOco3BCu4</a></td></tr><tr><td>5</td><td>sandhyaarise</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgZ5pYKzP-H/?hvrq=OW5rNnA3cmRiemEw">instagram.com/reel/DgZ5pYKzP-H</a></td></tr><tr><td>6</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgaDLCvsHUs/?evlk=MTB2b3VpY2lpaWUwZg==">instagram.com/reel/DgaDLCvsHUs</a></td></tr><tr><td>7</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgZycBJv6uc/?">instagram.com/reel/DgZycBJv6uc</a></td></tr><tr><td>8</td><td>shorts_with_ritu_</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgabWG8yWzJ/?avpt=MXZsN282NjhzN3dj">instagram.com/reel/DgabWG8yWzJ</a></td></tr><tr><td>9</td><td>updates.kritika</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgYHWZJzc9s/">instagram.com/reel/DgYHWZJzc9s</a></td></tr><tr><td>10</td><td>preetiyadavx</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgZsJ1UPh91/">instagram.com/reel/DgZsJ1UPh91</a></td></tr></tbody></table></div></div><div class="day keep"><h2>2 Dec · 7</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>kalkiyug_</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgdBNOBoKLR/?hvrq=MWp2YmU5Z2N6c3pobA==">instagram.com/reel/DgdBNOBoKLR</a></td></tr><tr><td>2</td><td>namita_dixit9310</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgcP2mLyLCi/?lqvp=b3h0YXlnejlhajVs">instagram.com/reel/DgcP2mLyLCi</a></td></tr><tr><td>3</td><td>the_tanubalyan_lens_</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgcfdZ7R9gY/?cnvx=dWF0ZmtuaWUwbWNm">instagram.com/reel/DgcfdZ7R9gY</a></td></tr><tr><td>4</td><td>engineer_reveals</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dgcn4_iTylm/?dmpr=cTNtOGVhbzkweDE1">instagram.com/reel/Dgcn4_iTylm</a></td></tr><tr><td>5</td><td>dev_vedik</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgcbAlihgNC/?lqvp=MThwMWE2eDhub3J3Ng==">instagram.com/reel/DgcbAlihgNC</a></td></tr><tr><td>6</td><td>decodewithadarsh</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgceyLHS663/?avpt=aGdid21iYW9lcTI=">instagram.com/reel/DgceyLHS663</a></td></tr><tr><td>7</td><td>kashish.knows</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgctA7PSt0X/?knvt=bTh3NTBpd2phOTA1">instagram.com/reel/DgctA7PSt0X</a></td></tr></tbody></table></div></div><div class="day keep"><h2>3 Dec · 8</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgfE9GWhuwl/?fqnt=MzhidzJrYjUweTNo">instagram.com/reel/DgfE9GWhuwl</a></td></tr><tr><td>2</td><td>sardarjispeak</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgfW39YyZP0/?jplx=OXBmYnM0ZnFmaW5y">instagram.com/reel/DgfW39YyZP0</a></td></tr><tr><td>3</td><td>itsanamikaverse</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgfMzpEh33l/?bqrl=Y2FzaXphM3EweHlh">instagram.com/reel/DgfMzpEh33l</a></td></tr><tr><td>4</td><td>adv.siddharth.jain</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DgfUaXXizDP/">instagram.com/reels/DgfUaXXizDP</a></td></tr><tr><td>5</td><td>vibhormalik7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgfPGYvJuQy/?jplx=MXh0MHFmcmh2b2Q1Nw==">instagram.com/reel/DgfPGYvJuQy</a></td></tr><tr><td>6</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgfGQ8WxSkr/?jplx=MWpyZnd5aHY2eW4zMg==">instagram.com/reel/DgfGQ8WxSkr</a></td></tr><tr><td>7</td><td>decodewithadarsh</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dge_4thMnPg/?hvrq=aHp3azllOTRyc3N3">instagram.com/reel/Dge_4thMnPg</a></td></tr><tr><td>8</td><td>moneykushal</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgfhQlmSHkf/?avpt=cm9jOXdoY2YwZG8=">instagram.com/reel/DgfhQlmSHkf</a></td></tr></tbody></table></div></div><div class="day keep"><h2>4 Dec · 6</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>_bharat_from_inside</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DghI_N-yntQ/?fqnt=MTZtM3YybWtiMHY3Mw==">instagram.com/reel/DghI_N-yntQ</a></td></tr><tr><td>2</td><td>akarshit.maurya01</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dgh27zghazb/?fqnt=M2I0YzQ0eXNpOWxk">instagram.com/reel/Dgh27zghazb</a></td></tr><tr><td>3</td><td>the_nisha_minute</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DghDE3FvbDE/?dmpr=MWoxZmo0eHA3aDAxeg==">instagram.com/reel/DghDE3FvbDE</a></td></tr><tr><td>4</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DghhHN4qytc/?hvrq=cWQ1ZXhyb2cyemtw">instagram.com/reel/DghhHN4qytc</a></td></tr><tr><td>5</td><td>rishabhonpoint</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DghMyJjz4RB/?dmpr=MWU5emhtbjM5Mmk5NA==">instagram.com/reel/DghMyJjz4RB</a></td></tr><tr><td>6</td><td>learn.with_kk</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DghAUb_OkQd/?lqvp=MWdya3phNDB6a3Jjaw==">instagram.com/reel/DghAUb_OkQd</a></td></tr></tbody></table></div></div><div class="day keep"><h2>5 Dec · 7</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>kalkiyug_</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgjbIzjKXoj/?dmpr=dnVyam1vaHQ1dGhi">instagram.com/reel/DgjbIzjKXoj</a></td></tr><tr><td>2</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dgjse3tI7Cl/?jplx=c2c3YXdrNDVhaW56">instagram.com/reel/Dgjse3tI7Cl</a></td></tr><tr><td>3</td><td>newstalks_with_anji</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgjYfOmsJRr/?gwpx=eTBidGcwbmxnZGth">instagram.com/reel/DgjYfOmsJRr</a></td></tr><tr><td>4</td><td>anchor_ayushigupta</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgjbNQfSqrf/?hvrq=N3d1azM0cmVjdzB1">instagram.com/reel/DgjbNQfSqrf</a></td></tr><tr><td>5</td><td>engineer_reveals</td><td>100–200k</td><td><a href="https://www.instagram.com/p/DgjiqQqNZbz/">instagram.com/p/DgjiqQqNZbz</a></td></tr><tr><td>6</td><td>madeinazamgarh_official</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgjZYTXyW9g/?jplx=eWM0dzljZ3IzdWls">instagram.com/reel/DgjZYTXyW9g</a></td></tr><tr><td>7</td><td>azamgarhblog</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DgjXb6XAC9g/?gwpx=MXVvMWMwcXMxcHV0cQ==">instagram.com/reel/DgjXb6XAC9g</a></td></tr></tbody></table></div></div><div class="day keep"><h2>6 Dec · 6</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>examdiary123</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dgmbc23xf_0/?fqnt=MXJ1a2RwcnNscHEybw==">instagram.com/reel/Dgmbc23xf_0</a></td></tr><tr><td>2</td><td>bharat_first_with_ravi</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgmLVgvTcqr/?bqrl=MXZrdmF4cGN1emlqMw==">instagram.com/reel/DgmLVgvTcqr</a></td></tr><tr><td>3</td><td>anchor_bablu</td><td>100–200k</td><td><a href="https://www.instagram.com/share/_zGaK3e91">instagram.com/share/_zGaK3e91</a></td></tr><tr><td>4</td><td>journalistnitishthakur</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgmIFkwTJTA/?dmpr=MTdramY2eG05aXo1NQ==">instagram.com/reel/DgmIFkwTJTA</a></td></tr><tr><td>5</td><td>mahimakanwar09</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dgmi2G4B_2M/?lqvp=MWN6ZzdpMDFzd3o5cg==">instagram.com/reel/Dgmi2G4B_2M</a></td></tr><tr><td>6</td><td>mahadev_childs1232</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dgm2gqhJJKf/?lqvp=MW1sMDFveDhncW9jMg==">instagram.com/reel/Dgm2gqhJJKf</a></td></tr></tbody></table></div></div><div class="day keep"><h2>10 Dec · 6</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>_rekha_speaks_</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgwHMznBSn-/?cnvx=MTl6ZGJmcHl1ajMxMg==">instagram.com/reel/DgwHMznBSn-</a></td></tr><tr><td>2</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgwFs00txyu/?evlk=eG5vNzhicHR4NWF0">instagram.com/reel/DgwFs00txyu</a></td></tr><tr><td>3</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DgwFRd-yv13/?gwpx=Ymo5d2RieGkzNGJw">instagram.com/reel/DgwFRd-yv13</a></td></tr><tr><td>4</td><td>shiva_ngi0913</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgwDOqPR2bI/?dmpr=ang5M2RwajR4bGE5">instagram.com/reel/DgwDOqPR2bI</a></td></tr><tr><td>5</td><td>rishimaharaj28</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DgwSfSpusqD/?dmpr=MWp4OWVzejNtdnVxZw==">instagram.com/reel/DgwSfSpusqD</a></td></tr><tr><td>6</td><td>batao_yar</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/DgwM76azft5/?cnvx=MXVvOGhiZDBmazBqaw==">instagram.com/reel/DgwM76azft5</a></td></tr></tbody></table></div></div><div class="day keep"><h2>12 Dec · 12</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>engineer_reveals</td><td>100–200k</td><td><a href="https://www.instagram.com/p/Dg2XrqRt7y-/">instagram.com/p/Dg2XrqRt7y-</a></td></tr><tr><td>2</td><td>the_nisha_minute</td><td>200–500k</td><td><a href="https://www.instagram.com/reels/Dg27Hyvz_-d/">instagram.com/reels/Dg27Hyvz_-d</a></td></tr><tr><td>3</td><td>prateekvidrohi</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg2fDwuRTdh/">instagram.com/reel/Dg2fDwuRTdh</a></td></tr><tr><td>4</td><td>newstalks_with_anji</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg2f7sizfRI/?dmpr=cTIzOGcyd3o0aHE0">instagram.com/reel/Dg2f7sizfRI</a></td></tr><tr><td>5</td><td>jyoti_fact08</td><td>200–500k</td><td><a href="https://www.instagram.com/share/BAayHnZ4Ym">instagram.com/share/BAayHnZ4Ym</a></td></tr><tr><td>6</td><td>anchor_vidushimishra</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg2kPfcSC_U/?lqvp=ZzA2NGxlMXR1YWlh">instagram.com/reel/Dg2kPfcSC_U</a></td></tr><tr><td>7</td><td>hardeepfactstorm.09</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg2UuBvsuUe/?jplx=MTVkbnNxMmVwOHlz">instagram.com/reel/Dg2UuBvsuUe</a></td></tr><tr><td>8</td><td>neeshu_sharma26</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg2QQTbSmj4/?fqnt=Zm5ma3JuaGgwZWFk">instagram.com/reel/Dg2QQTbSmj4</a></td></tr><tr><td>9</td><td>kalkiyug_</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg2rAB1TY7m/?hvrq=YXB5bjlodGtkZjRi">instagram.com/reel/Dg2rAB1TY7m</a></td></tr><tr><td>10</td><td>anchor_ayushigupta</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg2NKnGRwVS/?knvt=M2NtMnhlN294ODZq">instagram.com/reel/Dg2NKnGRwVS</a></td></tr><tr><td>11</td><td>rishabhonpoint</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg2a6vkxBj0/?bqrl=NzlzZ2Vwazk1bHBh">instagram.com/reel/Dg2a6vkxBj0</a></td></tr><tr><td>12</td><td>shreyaadixitanchor</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg2W1x1TPYf/?cnvx=MWNmZGo5NnZwZ3hwcg==">instagram.com/reel/Dg2W1x1TPYf</a></td></tr></tbody></table></div></div><div class="day keep"><h2>13 Dec · 10</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg5EdY5hmFa/?hvrq=OWU3NmN1am55eGVz">instagram.com/reel/Dg5EdY5hmFa</a></td></tr><tr><td>2</td><td>_bharat_from_inside</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg4xQMDye6y/?dmpr=ejVtM3BnYWNueTE5">instagram.com/reel/Dg4xQMDye6y</a></td></tr><tr><td>3</td><td>the_last_man_speaks</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg5Ahf9x0hy/?gwpx=eDc0dzFqMm1lbW5n">instagram.com/reel/Dg5Ahf9x0hy</a></td></tr><tr><td>4</td><td>the_nisha_minute</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg5E73Izmx0/?jplx=ajR0dG84NmJyYnBr">instagram.com/reel/Dg5E73Izmx0</a></td></tr><tr><td>5</td><td>punekar.bhau</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg5A3vmBPDX/?cnvx=MW4wOXV4dGtzMmV1eA==">instagram.com/reel/Dg5A3vmBPDX</a></td></tr><tr><td>6</td><td>ajaymudgillofficial</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg5MSLdzLUw/?hvrq=MWpsczdvNGV5aGNtNQ==">instagram.com/reel/Dg5MSLdzLUw</a></td></tr><tr><td>7</td><td>explorerenny</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg4kCfjxa57/?bqrl=OHNoMWNwMG54ZWVv">instagram.com/reel/Dg4kCfjxa57</a></td></tr><tr><td>8</td><td>amitsharmatv</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg5C7eSyNmw/?bqrl=bzFqdTczb3NweTdt">instagram.com/reel/Dg5C7eSyNmw</a></td></tr><tr><td>9</td><td>bhavana_dchandwani</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg4_TLzg_At/?jplx=MjFtb2IyNWZrZ3A3">instagram.com/reel/Dg4_TLzg_At</a></td></tr><tr><td>10</td><td>vinayakdevtrivedi</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg4n08sTHrf/?jplx=bTBsbnAxcnp6eDk0">instagram.com/reel/Dg4n08sTHrf</a></td></tr></tbody></table></div></div><div class="day keep"><h2>15 Dec · 15</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>_bharat_from_inside</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg-CtctSOQF/?bqrl=YXN6ZHp0Y2xwaGly">instagram.com/reel/Dg-CtctSOQF</a></td></tr><tr><td>2</td><td>engineer_reveals</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg-C0DNtcXy/">instagram.com/reel/Dg-C0DNtcXy</a></td></tr><tr><td>3</td><td>rajnii.sidana</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg99SdHzoFI/?bqrl=cGs4d25wYXNyb3pr">instagram.com/reel/Dg99SdHzoFI</a></td></tr><tr><td>4</td><td>sam.is.workingout</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg9cBaoRV1P/?gwpx=MWJyamI5dTdrZnQ5dw==">instagram.com/reel/Dg9cBaoRV1P</a></td></tr><tr><td>5</td><td>explorerenny</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/Dg-FwbHxdQ4/?jplx=MWx1ZnE0bXFlZmp5bw==">instagram.com/reel/Dg-FwbHxdQ4</a></td></tr><tr><td>6</td><td>_rekha_speaks_</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg9n42iyifN/?dmpr=eW9kOXZld2Fhdzlk">instagram.com/reel/Dg9n42iyifN</a></td></tr><tr><td>7</td><td>rashtratalk</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg-PuZJSgQz/?avpt=MWxpanpzeDcyMDY0MQ==">instagram.com/reel/Dg-PuZJSgQz</a></td></tr><tr><td>8</td><td>kavitaa.patil</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg95YfrtsqB/?hvrq=dGkxd2U1YW9nNHly">instagram.com/reel/Dg95YfrtsqB</a></td></tr><tr><td>9</td><td>kalkiyug_</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg-Z97HTwMn/?cnvx=Y210d3VtdjAxYWJ0">instagram.com/reel/Dg-Z97HTwMn</a></td></tr><tr><td>10</td><td>learnwadarsh</td><td>20–50k</td><td><a href="https://www.instagram.com/reel/Dg-HLiksN-e/?gwpx=MXYxNTd6Y280ZmxsMQ==">instagram.com/reel/Dg-HLiksN-e</a></td></tr><tr><td>11</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg9s1pxSpYX/?gwpx=MW14OHlqb2R6aWtwMA==">instagram.com/reel/Dg9s1pxSpYX</a></td></tr><tr><td>12</td><td>tanvidiearies_official</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/Dg95zVZu7Oo/?utm_source=ig_web_copy_link&amp;evlk=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==">instagram.com/reel/Dg95zVZu7Oo</a></td></tr><tr><td>13</td><td>the_last_man_speaks</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg-JpP8CnB8/?gwpx=N3BwdHN2bGVxeTBy">instagram.com/reel/Dg-JpP8CnB8</a></td></tr><tr><td>14</td><td>kashish.knows</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg-Dx7VSP5A/?lqvp=MWV1NHp5NTQyMjNydw==">instagram.com/reel/Dg-Dx7VSP5A</a></td></tr><tr><td>15</td><td>ronalbhati</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/Dg9hnJQu4SC/?bqrl=c3Z4bHRscnYzMWVx">instagram.com/reel/Dg9hnJQu4SC</a></td></tr></tbody></table></div></div>
+<div class="day keep"><h2>17 Dec · 13</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>sam.is.workingout</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhCtKP5xXP9/">instagram.com/reels/DhCtKP5xXP9</a></td></tr><tr><td>2</td><td>anchor_vidushimishra</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhCcKn2Tqyg/">instagram.com/reels/DhCcKn2Tqyg</a></td></tr><tr><td>3</td><td>neeshu_sharma26</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhCax5QK5BH/">instagram.com/reels/DhCax5QK5BH</a></td></tr><tr><td>4</td><td>learn.with_kk</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhCnCZGx4tR/">instagram.com/reels/DhCnCZGx4tR</a></td></tr><tr><td>5</td><td>_rekha_speaks_</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhDLdtjzc6m/">instagram.com/reels/DhDLdtjzc6m</a></td></tr><tr><td>6</td><td>maga_dh123</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhCYSMCTjo0/">instagram.com/reels/DhCYSMCTjo0</a></td></tr><tr><td>7</td><td>kalkiyug_</td><td>200–500k</td><td><a href="https://www.instagram.com/reels/DhCwPhazMsa/">instagram.com/reels/DhCwPhazMsa</a></td></tr><tr><td>8</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhClCUlOfOg/">instagram.com/reels/DhClCUlOfOg</a></td></tr><tr><td>9</td><td>the_last_man_speaks</td><td>200–500k</td><td><a href="https://www.instagram.com/reels/DhC1d9-R4IZ/">instagram.com/reels/DhC1d9-R4IZ</a></td></tr><tr><td>10</td><td>ronalbhati</td><td>200–500k</td><td><a href="https://www.instagram.com/reels/DhCmU5rOLHS/">instagram.com/reels/DhCmU5rOLHS</a></td></tr><tr><td>11</td><td>kavitaa.patil</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhCqTcHtGXe/">instagram.com/reels/DhCqTcHtGXe</a></td></tr><tr><td>12</td><td>vinayakdevtrivedi</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhC7zvTz8UM/">instagram.com/reels/DhC7zvTz8UM</a></td></tr><tr><td>13</td><td>ekta_kasanaa</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DhDWt0epTOX/?avpt=MXRydjlodDUwNmxqYw==">instagram.com/reel/DhDWt0epTOX</a></td></tr></tbody></table></div></div><div class="day keep"><h2>18 Dec · 8</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>anchorrichaparashar</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhFi0ImS4Yt/">instagram.com/reels/DhFi0ImS4Yt</a></td></tr><tr><td>2</td><td>sandhyaarise</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhFtEpczZ2B/">instagram.com/reels/DhFtEpczZ2B</a></td></tr><tr><td>3</td><td>tyagisachin04</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhFuPO1xzxL/">instagram.com/reels/DhFuPO1xzxL</a></td></tr><tr><td>4</td><td>tanvidiearies_official</td><td>50–100k</td><td><a href="https://www.instagram.com/reels/DhFsSWJt-JY/">instagram.com/reels/DhFsSWJt-JY</a></td></tr><tr><td>5</td><td>risika_unfiltered</td><td>50–100k</td><td><a href="https://www.instagram.com/reel/DhClCUlOfOg/?">instagram.com/reel/DhClCUlOfOg</a></td></tr><tr><td>6</td><td>punekar.bhau</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhFss7bBfPm/">instagram.com/reels/DhFss7bBfPm</a></td></tr><tr><td>7</td><td>bhavana_dchandwani</td><td>100–200k</td><td><a href="https://www.instagram.com/reels/DhGIxyRAPSo/">instagram.com/reels/DhGIxyRAPSo</a></td></tr><tr><td>8</td><td>vibhormalik7</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DhFovc9RoEl/?evlk=a3FjMXh5dHByMmw1">instagram.com/reel/DhFovc9RoEl</a></td></tr></tbody></table></div></div><div class="day keep"><h2>19 Dec · 5</h2><div class="scroll"><table><thead><tr><th>Sr</th><th>Name</th><th>Followers</th><th>Link</th></tr></thead><tbody><tr><td>1</td><td>learn.with_kk</td><td>100–200k</td><td><a href="https://www.instagram.com/share/JUh9p6cTh">instagram.com/share/JUh9p6cTh</a></td></tr><tr><td>2</td><td>engineer_reveals</td><td>100–200k</td><td><a href="https://www.instagram.com/share/F51drRmKN">instagram.com/share/F51drRmKN</a></td></tr><tr><td>3</td><td>vinayakdevtrivedi</td><td>100–200k</td><td><a href="https://www.instagram.com/reel/DhIPA1PT9pX/?">instagram.com/reel/DhIPA1PT9pX</a></td></tr><tr><td>4</td><td>the_last_man_speaks</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DhIiAeWx9lp/?">instagram.com/reel/DhIiAeWx9lp</a></td></tr><tr><td>5</td><td>ronalbhati</td><td>200–500k</td><td><a href="https://www.instagram.com/reel/DhIPusIOxkq/?">instagram.com/reel/DhIPusIOxkq</a></td></tr></tbody></table></div></div>
+  <div class="foot"><span>CAMPAIGN REPORT</span><span class="pn">18</span></div>
+</section>
+
+<section class="slide dark end">
+  <h1>The End</h1>
+  <p class="date">17 Nov 2026 to 19 Dec 2026</p>
+</section>
+
+</div>
+</body>
+</html>
